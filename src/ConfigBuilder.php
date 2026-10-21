@@ -10,7 +10,7 @@ use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use function is_subclass_of;
 
 /**
- * Builds a {@link Config}.
+ * Builds a {@see Config}.
  *
  * @implements Builder<Config>
  */
@@ -70,6 +70,14 @@ final class ConfigBuilder implements Builder
 
     private bool $use_caching = false;
 
+    public function use_caching(bool $use): self
+    {
+        $this->use_caching = $use;
+
+        return $this;
+    }
+
+    #[\Deprecated("use use_caching()", since: '7.0')]
     public function enable_caching(): self
     {
         $this->use_caching = true;
@@ -77,6 +85,7 @@ final class ConfigBuilder implements Builder
         return $this;
     }
 
+    #[\Deprecated("use use_caching()", since: '7.0')]
     public function disable_caching(): self
     {
         $this->use_caching = false;

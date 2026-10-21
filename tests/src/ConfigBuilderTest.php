@@ -36,12 +36,12 @@ final class ConfigBuilderTest extends TestCase
     public function test_build(): void
     {
         $builder = (new ConfigBuilder())
-            ->disable_caching()
+            ->use_caching(false)
             ->add_extension($a1 = $this->mockExtension()::class)
             ->add_extension($a2 = $this->mockExtension()::class)
             ->add_compiler_pass($a3 = $this->mockCompilerPass()::class)
             ->add_compiler_pass($a4 = $this->mockCompilerPass()::class)
-            ->enable_caching()
+            ->use_caching(true)
             ->add_extension($b1 = $this->mockExtension()::class)
             ->add_extension($b2 = $this->mockExtension()::class)
             ->add_compiler_pass($c1 = $this->mockCompilerPass()::class)

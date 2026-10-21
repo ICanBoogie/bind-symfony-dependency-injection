@@ -135,7 +135,7 @@ use ICanBoogie\Binding\SymfonyDependencyInjection\Extension\ApplicationExtension
 
 return fn(ConfigBuilder $config) => $config
     ->add_extension(ApplicationExtension::class)
-    ->enable_caching();
+    ->use_caching(true);
 ```
 
 
@@ -146,7 +146,7 @@ return fn(ConfigBuilder $config) => $config
 
 ## Continuous Integration
 
-The project is continuously tested by [GitHub actions](https://github.com/ICanBoogie/bind-symfony-dependency-injection/actions).
+The project is continuously tested by [GitHub Actions](https://github.com/ICanBoogie/bind-symfony-dependency-injection/actions).
 
 [![Tests](https://github.com/ICanBoogie/bind-symfony-dependency-injection/actions/workflows/test.yml/badge.svg?branch=7.0)](https://github.com/ICanBoogie/bind-symfony-dependency-injection/actions/workflows/test.yml)
 [![Static Analysis](https://github.com/ICanBoogie/bind-symfony-dependency-injection/actions/workflows/static-analysis.yml/badge.svg?branch=7.0)](https://github.com/ICanBoogie/bind-symfony-dependency-injection/actions/workflows/static-analysis.yml)

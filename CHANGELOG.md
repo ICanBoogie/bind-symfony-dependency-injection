@@ -10,11 +10,11 @@
 
 ### New features
 
-None
+- Added `ConfigBuilder::use_caching(bool)`, which takes a value that can come from the environment, e.g. `Env::bool('APP_CACHE', false)`.
 
 ### Deprecated Features
 
-None
+- `ConfigBuilder::enable_caching()` and `disable_caching()`, use `use_caching()`.
 
 ### Backward Incompatible Changes
 
