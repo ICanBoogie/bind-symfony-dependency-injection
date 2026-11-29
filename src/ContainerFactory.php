@@ -189,7 +189,7 @@ final class ContainerFactory
     {
         $collection = [];
 
-        foreach ($this->app->autoconfig->sorted_config_paths as $path) {
+        foreach ($this->app->autoconfig->config_paths as $path) {
             $pathname = $path . DIRECTORY_SEPARATOR . self::CONFIG_FILENAME;
 
             if (!file_exists($pathname)) {

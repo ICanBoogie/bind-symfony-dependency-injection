@@ -16,7 +16,9 @@ $autoconfig = Autoconfig::get();
 // Listed last, although it weighs less than the application's paths.
 $framework_path = [ __DIR__ . '/framework/config' => Autoconfig::CONFIG_WEIGHT_FRAMEWORK ];
 
-boot($autoconfig->with([ Autoconfig::ARG_CONFIG_PATHS => $autoconfig->config_paths + $framework_path ]));
+$weights = $autoconfig->config_path_weights + $framework_path;
+
+boot($autoconfig->with([ Autoconfig::ARG_CONFIG_PATH_WEIGHTS => $weights ]));
 
 namespace Test\ICanBoogie\Binding\SymfonyDependencyInjection;
 
