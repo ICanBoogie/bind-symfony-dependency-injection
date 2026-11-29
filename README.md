@@ -79,6 +79,9 @@ The tests included in this package showcase how `services.yml` files can be defi
 and `default/config`. Components and modules can use this feature to register their own services and
 make them available to the application automatically.
 
+The files are loaded by config weight, like configuration fragments, so an application can override the services and
+parameters of the packages it requires.
+
 
 
 

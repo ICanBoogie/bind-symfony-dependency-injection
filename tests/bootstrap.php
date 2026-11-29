@@ -2,6 +2,8 @@
 
 namespace ICanBoogie;
 
+use ICanBoogie\Autoconfig\Autoconfig;
+
 chdir(__DIR__);
 
 require __DIR__ . '/../vendor/autoload.php';
@@ -10,7 +12,11 @@ if (file_exists(__DIR__ . '/var/cache/container-compiled.php')) {
     unlink(__DIR__ . '/var/cache/container-compiled.php');
 }
 
-boot();
+$autoconfig = Autoconfig::get();
+// Listed last, although it weighs less than the application's paths.
+$framework_path = [ __DIR__ . '/framework/config' => Autoconfig::CONFIG_WEIGHT_FRAMEWORK ];
+
+boot($autoconfig->with([ Autoconfig::ARG_CONFIG_PATHS => $autoconfig->config_paths + $framework_path ]));
 
 namespace Test\ICanBoogie\Binding\SymfonyDependencyInjection;
 

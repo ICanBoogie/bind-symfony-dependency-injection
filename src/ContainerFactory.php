@@ -13,7 +13,6 @@ use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 use Throwable;
 
-use function array_keys;
 use function assert;
 use function basename;
 use function bin2hex;
@@ -188,7 +187,7 @@ final class ContainerFactory
     {
         $collection = [];
 
-        foreach (array_keys($this->app->autoconfig->config_paths) as $path) {
+        foreach ($this->app->autoconfig->sorted_config_paths as $path) {
             $pathname = $path . DIRECTORY_SEPARATOR . self::CONFIG_FILENAME;
 
             if (!file_exists($pathname)) {

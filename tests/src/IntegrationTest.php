@@ -53,6 +53,13 @@ final class IntegrationTest extends TestCase
         );
     }
 
+    public function test_services_are_loaded_by_config_weight(): void
+    {
+        $actual = app()->container->getParameter('test.overridden_by_app');
+
+        $this->assertSame('app', $actual);
+    }
+
     #[DataProvider("provide_app_config_parameter")]
     public function test_app_config_parameter(string $param, mixed $expected): void
     {

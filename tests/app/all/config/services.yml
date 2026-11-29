@@ -1,6 +1,7 @@
 parameters:
 
   test.cache_dir: "%app.config.var_cache%test/"
+  test.overridden_by_app: app
 
 services:
 

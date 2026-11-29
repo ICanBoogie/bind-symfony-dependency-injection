@@ -1,0 +1,5 @@
+# Added after the application's paths with a lower weight, see tests/bootstrap.php.
+
+parameters:
+
+  test.overridden_by_app: framework
