@@ -5,6 +5,10 @@ parameters:
 
 services:
 
+  # The class is inferred from the id, compiler passes must see it.
+  Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\TaggedService:
+    tags: [ test.tagged ]
+
   service_a:
     class: Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\ServiceA
     public: true

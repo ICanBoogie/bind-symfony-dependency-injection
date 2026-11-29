@@ -122,8 +122,10 @@ final class ContainerFactory
 
     private function apply_compiler_passes(ContainerBuilder $builder): void
     {
+        // Registered rather than processed right away, so they see the services of the extensions and definitions
+        // that Symfony resolved. With the same type and priority, they run in the order they are added.
         foreach ($this->compiler_passes() as $compiler_pass) {
-            $compiler_pass->process($builder);
+            $builder->addCompilerPass($compiler_pass);
         }
     }
 

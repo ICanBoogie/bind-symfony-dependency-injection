@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
 use Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\ServiceA;
 use Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\ServiceB;
 use Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\ServiceC;
+use Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\TaggedService;
 
 use function ICanBoogie\app;
 
@@ -51,6 +52,13 @@ final class IntegrationTest extends TestCase
             "Hello world!",
             app()->container->getParameter('compiler_pass_parameter')
         );
+    }
+
+    public function test_compiler_pass_sees_resolved_classes(): void
+    {
+        $actual = app()->container->getParameter('tagged_classes');
+
+        $this->assertSame([ TaggedService::class ], $actual);
     }
 
     public function test_services_are_loaded_by_config_weight(): void

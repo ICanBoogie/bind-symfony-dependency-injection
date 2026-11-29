@@ -143,6 +143,33 @@ return fn(ConfigBuilder $config) => $config
 
 
 
+
+
+### Compiler passes
+
+Compiler passes are added with `add_compiler_pass()`:
+
+```php
+<?php
+
+// config/container.php
+
+use ICanBoogie\Binding\SymfonyDependencyInjection\ConfigBuilder;
+
+return fn(ConfigBuilder $config) => $config
+    ->add_compiler_pass(MyCompilerPass::class);
+```
+
+They run during the compilation of the container, with Symfony's default type and priority: the extensions are loaded,
+the classes of the definitions are resolved, and autoconfiguration is applied. Because of the latter,
+`registerForAutoconfiguration()` has no effect in a compiler pass, call it from an extension instead.
+
+Passes run in the order of the `container` configuration fragments: by config weight, then by dependency between the
+packages, so the passes of an application run after those of the packages it requires. The order isn't guaranteed
+between packages that depend on each other.
+
+
+
 ----------
 
 
