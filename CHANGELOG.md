@@ -6,7 +6,8 @@
 
 - PHP 8.4+
 - icanboogie/icanboogie v7.0
-- symfony/dependency-injection v7.0+ is now required directly
+- symfony/dependency-injection v7.3+ is now required directly. Earlier versions can't make `final`
+  classes lazy.
 
 ### New features
 

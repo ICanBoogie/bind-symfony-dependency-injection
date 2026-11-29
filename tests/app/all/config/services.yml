@@ -9,6 +9,10 @@ services:
   Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\TaggedService:
     tags: [ test.tagged ]
 
+  Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\LazyService:
+    lazy: true
+    public: true
+
   service_a:
     class: Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\ServiceA
     public: true

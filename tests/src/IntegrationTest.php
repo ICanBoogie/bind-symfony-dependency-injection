@@ -8,6 +8,8 @@ use ICanBoogie\ServiceProvider;
 use ICanBoogie\Storage\Storage;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
+use Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\LazyService;
 use Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\ServiceA;
 use Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\ServiceB;
 use Test\ICanBoogie\Binding\SymfonyDependencyInjection\Acme\ServiceC;
@@ -66,6 +68,14 @@ final class IntegrationTest extends TestCase
         $actual = app()->container->getParameter('test.overridden_by_app');
 
         $this->assertSame('app', $actual);
+    }
+
+    public function test_final_service_can_be_lazy(): void
+    {
+        $actual = app()->service_for_class(LazyService::class);
+
+        $this->assertTrue(new ReflectionClass($actual)->isUninitializedLazyObject($actual));
+        $this->assertSame('initialized', $actual->state);
     }
 
     #[DataProvider("provide_app_config_parameter")]
